@@ -1176,7 +1176,6 @@ onMounted(() => {
         keymap.of([
           { key: 'Mod-b', run: shortcut(t('Gras')) },
           { key: 'Mod-i', run: shortcut(t('Italique')) },
-          { key: 'Mod-k', run: shortcut(t('Lien')), stopPropagation: true },
           ...yUndoManagerKeymap,
           ...closeBracketsKeymap,
           ...defaultKeymap,

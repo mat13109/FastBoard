@@ -179,19 +179,34 @@ function onKeydown(event: KeyboardEvent): void {
   }
 }
 
-/** Ctrl + K (ou « / » hors d'un champ) ouvre la palette de partout. */
+/** Ctrl + K ouvre la palette de partout, même depuis un éditeur ou un champ qui bloque la propagation. */
+function onSearchShortcut(event: KeyboardEvent): void {
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    event.stopPropagation();
+    ui.searchOpen = true;
+  }
+}
+
+/** « / » hors d'un champ ouvre aussi la palette (si la page ne l'a pas déjà pris, ex. ajout rapide sur tableau blanc). */
 function onGlobalKey(event: KeyboardEvent): void {
   const target = event.target as HTMLElement | null;
   const typing = target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
   // « / » déjà pris par la page (l'ajout rapide d'un tableau blanc) : elle garde la main.
-  if (((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') || (event.key === '/' && !typing && !event.defaultPrevented)) {
+  if (event.key === '/' && !typing && !event.defaultPrevented) {
     event.preventDefault();
     ui.searchOpen = true;
   }
 }
 
-onMounted(() => window.addEventListener('keydown', onGlobalKey));
-onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey));
+onMounted(() => {
+  window.addEventListener('keydown', onSearchShortcut, true);
+  window.addEventListener('keydown', onGlobalKey);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onSearchShortcut, true);
+  window.removeEventListener('keydown', onGlobalKey);
+});
 </script>
 
 <template>

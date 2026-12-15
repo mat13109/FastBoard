@@ -172,7 +172,7 @@ const actions = computed<Action[]>(() => [
   { icon: 'pi pi-check-square', label: t('Liste de tâches'), run: () => prefixLines('- [ ] ') },
   { icon: 'pi pi-comment', label: t('Citation'), run: () => prefixLines('> ') },
   'sep',
-  { icon: 'pi pi-link', label: t('Lien'), shortcut: 'Ctrl+K', run: () => wrap('[', '](https://)', t('texte du lien')) },
+  { icon: 'pi pi-link', label: t('Lien'), run: () => wrap('[', '](https://)', t('texte du lien')) },
   { icon: 'pi pi-code', label: t('Code'), run: () => wrap('`', '`', 'code') },
   { icon: 'pi pi-book', label: t('Bloc de code'), run: () => block('```\n\n```', 4, 0) },
   { icon: 'pi pi-table', label: t('Tableau'), run: () => block(`| ${t('Colonne')} 1 | ${t('Colonne')} 2 |\n| --- | --- |\n| | |`, 2, t('Colonne').length + 2) },
@@ -196,7 +196,7 @@ function onKeydown(event: KeyboardEvent): void {
   }
   if (!(event.ctrlKey || event.metaKey)) return;
   const key = event.key.toLowerCase();
-  if (key === 'b' || key === 'i' || key === 'k') {
+  if (key === 'b' || key === 'i') {
     event.preventDefault();
     const action = actions.value.find((entry) => entry !== 'sep' && entry.shortcut === `Ctrl+${key.toUpperCase()}`);
     if (action && action !== 'sep') action.run();
